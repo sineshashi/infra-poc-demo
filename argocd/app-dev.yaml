@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-inference-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/sineshashi/infra-poc-demo.git
+    targetRevision: main
+    path: charts/sample-inference
+    helm:
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: workloads-dev
+  syncPolicy:
+    automated:
+      prune: true      # Deletes resources removed from Git
+      selfHeal: false   # Reverts manual kubectl changes automatically
+    syncOptions:
+      - CreateNamespace=false

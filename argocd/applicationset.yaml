@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: workload-services
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+        revision: main
+        files:
+          - path: "services/*/values.yaml"
+  template:
+    metadata:
+      name: "{{ .path.basename }}"
+    spec:
+      project: default
+      sources:
+        - repoURL: https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+          targetRevision: main
+          path: charts/sample-inference
+          helm:
+            valueFiles:
+              - "$values/{{ .path.path }}/values.yaml"
+        - repoURL: https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+          targetRevision: main
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: workloads-dev
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

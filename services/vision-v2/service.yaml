@@ -1,0 +1,23 @@
+replicaCount: 1
+
+image:
+  repository: busybox
+  tag: "1.36"
+
+command: ["/bin/sh", "-c"]
+args:
+  - "while true; do echo 'vision-v2 worker running'; sleep 10; done"
+
+readinessProbe:
+  enabled: false
+
+nodeSelector:
+  pool: vision-v2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
