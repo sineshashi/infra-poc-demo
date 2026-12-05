@@ -12,3 +12,8 @@ variable "dev_memory_limit" {
   type    = string
   default = "2Gi"
 }
+
+variable "workload_pools" {
+  type    = list(string)
+  default = ["workloads", "vision-v2"]
+}

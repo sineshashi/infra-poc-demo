@@ -25,7 +25,7 @@ resource "kind_cluster" "default" {
       role = "control-plane"
     }
 
-    # Simulates a dedicated system/platform node pool
+    # Dedicated system/platform node pool (Prometheus, Grafana, Argo CD)
     node {
       role = "worker"
       kubeadm_config_patches = [
@@ -38,17 +38,20 @@ resource "kind_cluster" "default" {
       ]
     }
 
-    # Simulates an application/inference node pool
-    node {
-      role = "worker"
-      kubeadm_config_patches = [
-        <<-EOT
-        kind: JoinConfiguration
-        nodeRegistration:
-          kubeletExtraArgs:
-            node-labels: "pool=workloads"
-        EOT
-      ]
+    # Dynamically creates one worker node per entry in var.workload_pools
+    dynamic "node" {
+      for_each = toset(var.workload_pools)
+      content {
+        role = "worker"
+        kubeadm_config_patches = [
+          <<-EOT
+          kind: JoinConfiguration
+          nodeRegistration:
+            kubeletExtraArgs:
+              node-labels: "pool=${node.value}"
+          EOT
+        ]
+      }
     }
   }
 }

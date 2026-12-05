@@ -5,8 +5,16 @@ image:
   tag: "1.27-alpine"
   pullPolicy: IfNotPresent
 
+command: []
+args: []
+
 service:
   type: ClusterIP
+  port: 80
+
+readinessProbe:
+  enabled: true
+  path: /
   port: 80
 
 nodeSelector:

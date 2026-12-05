@@ -34,3 +34,14 @@ tasks:
     dir: terraform
     cmds:
       - terraform destroy -auto-approve
+  
+  gitops-up:
+    cmds:
+      - kubectl apply -f argocd/app-dev.yaml
+
+  test-drift:
+    cmds:
+      - kubectl scale deployment sample-inference-dev -n workloads-dev --replicas=4
+      - echo "Scaled to 4. Watching Argo CD self-heal back to 2..."
+      - sleep 5
+      - kubectl get deployment sample-inference-dev -n workloads-dev
