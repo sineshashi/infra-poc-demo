@@ -7,7 +7,7 @@ spec:
   goTemplate: true
   generators:
     - git:
-        repoURL: https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+        repoURL: https://github.com/sineshashi/infra-poc-demo.git
         revision: main
         files:
           - path: "services/*/values.yaml"
