@@ -1,0 +1,26 @@
+grafana:
+  adminPassword: "admin"
+  nodeSelector:
+    pool: platform
+  service:
+    type: ClusterIP
+
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      pool: platform
+    retention: 2d
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+alertmanager:
+  enabled: false
+
+kube-state-metrics:
+  nodeSelector:
+    pool: platform

@@ -1,0 +1,36 @@
+version: '3'
+
+tasks:
+  infra-up:
+    dir: terraform
+    cmds:
+      - terraform init
+      - terraform apply -auto-approve
+
+  platform-up:
+    cmds:
+      - helm upgrade --install monitoring oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack -n monitoring -f platform/prometheus-values.yaml --timeout 10m --wait
+      - helm upgrade --install argocd oci://ghcr.io/argoproj/argo-helm/argo-cd -n argocd -f platform/argocd-values.yaml --timeout 10m --wait
+
+  deploy-dev:
+    cmds:
+      - helm upgrade --install sample-inference ./charts/sample-inference -n workloads-dev -f charts/sample-inference/values-dev.yaml --wait
+
+  check-quota:
+    cmds:
+      - kubectl describe quota dev-resource-quota -n workloads-dev
+
+  test-quota-breach:
+    cmds:
+      - kubectl scale deployment sample-inference -n workloads-dev --replicas=6
+      - sleep 3
+      - kubectl describe replicaset -n workloads-dev | tail -n 15
+
+  reset-dev:
+    cmds:
+      - kubectl scale deployment sample-inference -n workloads-dev --replicas=2
+
+  destroy:
+    dir: terraform
+    cmds:
+      - terraform destroy -auto-approve

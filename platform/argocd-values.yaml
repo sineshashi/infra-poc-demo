@@ -1,0 +1,13 @@
+global:
+  nodeSelector:
+    pool: platform
+
+configs:
+  params:
+    server.insecure: true
+
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
