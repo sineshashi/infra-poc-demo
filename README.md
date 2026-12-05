@@ -6,6 +6,12 @@ Built on **Kind (Kubernetes in Docker)** so any engineer can spin up the full st
 
 ---
 
+## Architecture Overview
+
+![Kubernetes Infrastructure, GitOps & Resource Allocation POC Architecture](docs/images/architecture.png)
+
+---
+
 ## Why This Architecture Matters (Core Benefits)
 
 In growing Kubernetes and ML inference setups, mixing infrastructure and application deployments inside Terraform—or copy-pasting Helm charts per service—leads to state locks, configuration drift, and runaway cloud costs. This POC solves those problems across four pillars:
