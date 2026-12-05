@@ -17,13 +17,13 @@ spec:
     spec:
       project: default
       sources:
-        - repoURL: https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+        - repoURL: https://github.com/sineshashi/infra-poc-demo.git
           targetRevision: main
           path: charts/sample-inference
           helm:
             valueFiles:
               - "$values/{{ .path.path }}/values.yaml"
-        - repoURL: https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+        - repoURL: https://github.com/sineshashi/infra-poc-demo.git
           targetRevision: main
           ref: values
       destination:
