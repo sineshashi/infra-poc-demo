@@ -177,6 +177,7 @@ kubectl port-forward svc/argocd-server -n argocd 8080:80
 
 ![Argo CD Auto-Discovered Applications](docs/images/argocd-apps.png)
 ![Argo CD Resource Tree](docs/images/argocd-tree.png)
+![Argo CD Drift from Repo](docs/images/drift-or-quota.png)
 
 ---
 
